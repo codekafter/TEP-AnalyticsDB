@@ -1,0 +1,3 @@
+[submodule "themes/hackerpainter"]
+	path = themes/hackerpainter
+	url = https://github.com/codekafter/hugo-theme-hackerpainter

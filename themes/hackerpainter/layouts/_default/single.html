@@ -1,0 +1,27 @@
+{{ define "main" }}
+  <main class="page{{ with .Params.page_modifier }} {{ . }}{{ end }}">
+    <header class="page-header">
+      <div class="page-title">
+        <h1>{{ .Title }}</h1>
+        {{ with .Description }}<p id="page-intro">{{ . }}</p>{{ end }}
+      </div>
+      <nav class="header-tools" aria-label="Page tools">
+        <a class="theme-circle-btn" href="{{ "" | relURL }}" aria-label="Back to home" title="Home">
+          <span class="theme-circle" aria-hidden="true">🏠︎</span>
+        </a>
+      </nav>
+    </header>
+
+    {{ .Content }}
+
+    {{ with .Params.footer_actions }}
+      <footer class="page-actions">
+        {{ range . }}
+          <a class="action-btn" href="{{ .url | relURL }}">
+            {{ with .emoji }}<span class="emoji" aria-hidden="true">{{ . }}</span>{{ end }} {{ .label }}
+          </a>
+        {{ end }}
+      </footer>
+    {{ end }}
+  </main>
+{{ end }}

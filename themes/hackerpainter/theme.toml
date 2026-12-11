@@ -1,0 +1,8 @@
+name = "Hackerpainter"
+license = "MIT"
+description = "Toggleable hacker, oilpainter, and hackerpainter theme for Hugo."
+min_version = "0.120.0"
+
+[author]
+  name = "Your Name"
+  homepage = "https://github.com/yourusername"

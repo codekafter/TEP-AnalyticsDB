@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.LanguageCode | default "en" }}">
+<head>
+  {{ partial "head.html" . }}
+</head>
+<body data-theme="{{ site.Params.defaultTheme | default "hackerpainter" }}">
+  {{ $themeInit := resources.Get "js/theme-init.js" | minify | fingerprint }}
+  <script>{{ $themeInit.Content | safeJS }}</script>
+
+  {{ block "main" . }}{{ end }}
+
+  {{ $script := resources.Get "js/script.js" | minify | fingerprint }}
+  <script src="{{ $script.RelPermalink }}"></script>
+  {{ block "scripts" . }}{{ end }}
+</body>
+</html>
